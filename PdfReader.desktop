@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PDF Reader
+Comment=Read PDF documents
+Exec=/home/rich/.local/opt/pdfreader/PdfReader %F
+TryExec=/home/rich/.local/opt/pdfreader/PdfReader
+Icon=application-pdf
+Terminal=false
+Categories=Office;Viewer;
+MimeType=application/pdf;
+StartupWMClass=PdfReader

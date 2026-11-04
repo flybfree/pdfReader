@@ -246,8 +246,9 @@ class PdfReader(QMainWindow):
         exit_action.triggered.connect(self.close)
         toolbar.addAction(exit_action)
 
-    def open_file(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Open PDF", "", "PDF Files (*.pdf)")
+    def open_file(self, path=None):
+        if path is None:
+            path, _ = QFileDialog.getOpenFileName(self, "Open PDF", "", "PDF Files (*.pdf)")
         if not path:
             return
         try:
@@ -411,6 +412,8 @@ def main():
     app = QApplication(sys.argv)
     window = PdfReader()
     window.show()
+    if len(sys.argv) > 1:
+        window.open_file(sys.argv[1])
     sys.exit(app.exec())
 
 
