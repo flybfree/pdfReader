@@ -183,7 +183,9 @@ class PdfReader(QMainWindow):
 
         open_action = QAction("Open…", self)
         open_action.setShortcut(QKeySequence.StandardKey.Open)
-        open_action.triggered.connect(self.open_file)
+        # QAction.triggered emits a checked-state boolean. Do not pass it as
+        # the optional file path, or Open… returns before showing the chooser.
+        open_action.triggered.connect(lambda _checked=False: self.open_file())
         toolbar.addAction(open_action)
 
         self.print_action = QAction("Print…", self)
@@ -248,7 +250,16 @@ class PdfReader(QMainWindow):
 
     def open_file(self, path=None):
         if path is None:
-            path, _ = QFileDialog.getOpenFileName(self, "Open PDF", "", "PDF Files (*.pdf)")
+            # Use Qt's file chooser instead of the platform-native GTK chooser.
+            # The native chooser can fail to appear from a PyInstaller bundle
+            # when the desktop integration is unavailable or mismatched.
+            path, _ = QFileDialog.getOpenFileName(
+                self,
+                "Open PDF",
+                "",
+                "PDF Files (*.pdf);;All Files (*)",
+                options=QFileDialog.Option.DontUseNativeDialog,
+            )
         if not path:
             return
         try:
