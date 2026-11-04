@@ -239,6 +239,13 @@ class PdfReader(QMainWindow):
         self.zoom_label = QLabel("100%")
         toolbar.addWidget(self.zoom_label)
 
+        toolbar.addSeparator()
+
+        exit_action = QAction("Exit", self)
+        exit_action.setShortcut(QKeySequence.StandardKey.Quit)
+        exit_action.triggered.connect(self.close)
+        toolbar.addAction(exit_action)
+
     def open_file(self):
         path, _ = QFileDialog.getOpenFileName(self, "Open PDF", "", "PDF Files (*.pdf)")
         if not path:

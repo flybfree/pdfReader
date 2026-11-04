@@ -20,6 +20,7 @@ python main.py
 - Thumbnail sidebar — click a page to jump to it
 - Prev/Next navigation (Page Up/Down) and jump-to-page box
 - Zoom in/out (Ctrl+/-)
+- Exit from the toolbar or with Ctrl+Q
 
 ## Building a standalone executable
 
